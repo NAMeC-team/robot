@@ -71,8 +71,11 @@ Debug on the target device with the probe and Segger
 [Ozone](https://www.segger.com/products/development-tools/ozone-j-link-debugger)
 software.
 
-## Linter setup
-Linter is prepared for VSCode for this repository. 90% functional, some things do not really work yet, unable to fix for now.
+# Linter & static analyzer setup (LSP)
+Refer to our [online documentation](https://docs.namec.fr/embedded/dev_environment.html#linter--static-analyzer-setup-lsp)
 
-To set it up, install the C/C++ Extension for VSCode, and set the compiler used for the project by opening the command window (Ctrl + Maj + P)
-and typing "Select Intellisense Configuration". After that, select your arm-none-eabi-g++ compiler, and the linter should be setup.
+## Updating compile_commands.json
+If the build system were to change, note that the compilation database was generated using [ʕ·ᴥ·ʔ Build ear](https://github.com/rizsotto/bear) :
+```bash
+bear -- mbed compile -m ZEST_CORE_STM32L4A6RG -t GCC_ARM
+```
